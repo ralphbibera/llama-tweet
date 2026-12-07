@@ -1,0 +1,26 @@
+{
+  "name": "llama-tweet",
+  "version": "0.1.0",
+  "description": "Zero-ops local CLI for anti-slop X posts on Apple Silicon via llama.cpp",
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": {
+    "llama-tweet": "./src/cli.ts"
+  },
+  "scripts": {
+    "format": "oxfmt --write src tests",
+    "format:check": "oxfmt --check src tests",
+    "lint": "oxlint --deny-warnings src tests",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "check": "bun run format:check && bun run lint && bun run typecheck && bun run test",
+    "build": "bun build --compile src/cli.ts --outfile dist/llama-tweet",
+    "install:local": "bun run build && mkdir -p ~/.local/bin && cp dist/llama-tweet ~/.local/bin/llama-tweet"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "oxfmt": "latest",
+    "oxlint": "latest",
+    "typescript": "latest"
+  }
+}
